@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>RUSTAMJON ZIYOTALIYEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">∿</span><span>Signal<span class="brand-light">Lab</span><small>PROCESSING STUDIO</small></span></a>
+      <div class="side-label">LABORATORIYALAR</div>
+      <button class="nav-item active" data-view="image"><span>▧</span> Image Processing</button>
+      <button class="nav-item" data-view="audio"><span>♫</span> Audio Processing</button>
+      <button class="nav-item" data-view="analyzer"><span>⌁</span> Signal Analyzer</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>Brauzerda lokal ishlaydi</span>
+        <p>Amaliy ish · Signal va tasvirlarga ishlov berish</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">INTERACTIVE LABORATORY</div><h1 id="pageTitle">Image Processing</h1></div>
+        <div class="top-right"><span class="live-pill"><i></i> RUSTAMJON ZIYOTALIYEV</span><div class="avatar">ZR</div></div>
+      </header>
+
+      <section class="view active" id="imageView">
+        <div class="intro-row"><div><h2>Rasmga yangi ko‘rinish bering.</h2><p>Rasm yuklang, filtrlarni sinab ko‘ring va natijani saqlang.</p></div><span class="module-tag">MODULE 01 / IMAGE</span></div>
+        <div class="image-layout">
+          <div class="panel preview-panel">
+            <div class="panel-head"><div><span class="panel-kicker">CANVAS PREVIEW</span><h3>Ko‘rish oynasi</h3></div><span class="tiny-badge" id="imageStatus">NO IMAGE</span></div>
+            <div class="canvas-wrap" id="dropZone">
+              <canvas id="imageCanvas" width="1000" height="650"></canvas>
+              <div class="empty-state" id="imageEmpty"><div class="upload-icon">↑</div><h3>Rasmni shu yerga tashlang</h3><p>yoki qurilmangizdan tanlang</p><label class="primary-btn" for="imageInput">Rasm yuklash</label><span class="file-hint">JPG, PNG, WEBP · Maksimal hajm brauzer imkoniyatiga bog‘liq</span></div>
+            </div>
+            <div class="preview-footer"><span id="imageDimensions">O‘lcham: —</span><div class="footer-actions"><button class="ghost-btn" id="resetImage">↺ Asl holat</button><button class="primary-btn small" id="downloadImage" disabled>↓ PNG yuklab olish</button></div></div>
+            <input type="file" id="imageInput" accept="image/*" hidden>
+          </div>
+          <div class="panel controls-panel">
+            <div class="panel-head"><div><span class="panel-kicker">IMAGE CONTROLS</span><h3>Sozlamalar</h3></div><span class="control-icon">✳</span></div>
+            <div class="control-section"><div class="section-title">TEZKOR FILTRLAR</div><div class="preset-grid">
+              <button class="preset active" data-filter="original"><span class="preset-swatch original"></span>Original</button>
+              <button class="preset" data-filter="grayscale"><span class="preset-swatch gray"></span>Grayscale</button>
+              <button class="preset" data-filter="sepia"><span class="preset-swatch sepia"></span>Sepia</button>
+              <button class="preset" data-filter="vintage"><span class="preset-swatch vintage"></span>Vintage</button>
+              <button class="preset" data-filter="cool"><span class="preset-swatch cool"></span>Cool</button>
+              <button class="preset" data-filter="warm"><span class="preset-swatch warm"></span>Warm</button>
+            </div></div>
+            <div class="control-section sliders">
+              <div class="section-title">TASVIR PARAMETRLARI</div>
+              <div class="range-row"><label for="brightness">Yorqinlik <b id="brightnessVal">100%</b></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
+              <div class="range-row"><label for="contrast">Kontrast <b id="contrastVal">100%</b></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
+              <div class="range-row"><label for="saturation">To‘yinganlik <b id="saturationVal">100%</b></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
+              <div class="range-row"><label for="blur">Xiralashtirish <b id="blurVal">0px</b></label><input id="blur" type="range" min="0" max="12" value="0"></div>
+            </div>
+            <div class="control-section"><div class="section-title">TRANSFORMATSIYA</div><div class="transform-row"><button class="transform-btn" id="rotateLeft">↶ <span>Chapga</span></button><button class="transform-btn" id="rotateRight">↷ <span>O‘ngga</span></button><button class="transform-btn" id="flipH">⇆ <span>Gorizontal</span></button><button class="transform-btn" id="flipV">⇅ <span>Vertikal</span></button></div></div>
+            <p class="privacy-note">◈ Rasmingiz serverga yuborilmaydi. Ishlov berish qurilmangizda bajariladi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="audioView">
+        <div class="intro-row"><div><h2>Ovoz signalini boshqaring.</h2><p>Audio fayl yuklang va raqamli filtrlar yordamida ovozni o‘zgartiring.</p></div><span class="module-tag">MODULE 02 / AUDIO</span></div>
+        <div class="audio-grid">
+          <div class="panel audio-main">
+            <div class="panel-head"><div><span class="panel-kicker">AUDIO WORKSPACE</span><h3>Audio pleer</h3></div><span class="tiny-badge" id="audioStatus">NO AUDIO</span></div>
+            <div class="audio-drop" id="audioDrop"><div class="audio-symbol">♫</div><h3 id="audioName">Audio faylni yuklang</h3><p>MP3, WAV, OGG, M4A formatlari</p><label for="audioInput" class="primary-btn">Audio tanlash</label><input type="file" id="audioInput" accept="audio/*" hidden></div>
+            <div class="wave-box"><canvas id="waveCanvas" width="1000" height="230"></canvas><div class="wave-placeholder" id="waveEmpty">Signal waveform shu yerda ko‘rinadi</div></div>
+            <div class="player-controls"><button class="play-btn" id="playAudio" disabled>▶</button><div class="track-info"><div class="track-time"><span id="currentTime">00:00</span><span id="duration">00:00</span></div><input type="range" id="seekAudio" min="0" max="1000" value="0" disabled></div><button class="ghost-btn" id="stopAudio" disabled>■ To‘xtatish</button></div>
+            <div class="audio-bottom"><span id="audioMeta">Audio yuklanmagan</span><button class="primary-btn small" id="exportAudio" disabled>↓ WAV eksport</button></div>
+          </div>
+          <div class="panel audio-settings">
+            <div class="panel-head"><div><span class="panel-kicker">DIGITAL SIGNAL FILTERS</span><h3>Audio sozlamalari</h3></div><span class="control-icon">♫</span></div>
+            <div class="control-section sliders">
+              <div class="section-title">OVOZ PARAMETRLARI</div>
+              <div class="range-row"><label for="volume">Ovoz balandligi <b id="volumeVal">100%</b></label><input id="volume" type="range" min="0" max="150" value="100"></div>
+              <div class="range-row"><label for="speed">Ijro tezligi <b id="speedVal">1.00x</b></label><input id="speed" type="range" min="50" max="150" value="100"></div>
+              <div class="range-row"><label for="bass">Bass <b id="bassVal">0 dB</b></label><input id="bass" type="range" min="-18" max="18" value="0"></div>
+              <div class="range-row"><label for="treble">Treble <b id="trebleVal">0 dB</b></label><input id="treble" type="range" min="-18" max="18" value="0"></div>
+            </div>
+            <div class="control-section sliders">
+              <div class="section-title">CHASTOTA FILTRLARI</div>
+              <div class="range-row"><label for="lowpass">Low-pass <b id="lowpassVal">20000 Hz</b></label><input id="lowpass" type="range" min="200" max="20000" step="100" value="20000"></div>
+              <div class="range-row"><label for="highpass">High-pass <b id="highpassVal">20 Hz</b></label><input id="highpass" type="range" min="20" max="2000" step="10" value="20"></div>
+            </div>
+            <button class="ghost-btn full" id="resetAudio">↺ Audio sozlamalarini tiklash</button>
+            <p class="privacy-note">◈ Audio qayta ishlash Web Audio API orqali brauzerda bajariladi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="analyzerView">
+        <div class="intro-row"><div><h2>Signalni vizual tahlil qiling.</h2><p>Audio yuklang va signalning vaqt hamda chastota sohasidagi ko‘rinishini kuzating.</p></div><span class="module-tag">MODULE 03 / ANALYSIS</span></div>
+        <div class="panel analyzer-panel">
+          <div class="panel-head"><div><span class="panel-kicker">REAL-TIME SIGNAL ANALYSIS</span><h3>Signal analizatori</h3></div><span class="tiny-badge" id="analyzerStatus">WAITING FOR AUDIO</span></div>
+          <div class="analyzer-stats"><div class="stat-card"><span>CHANNELS</span><strong id="statChannels">—</strong></div><div class="stat-card"><span>SAMPLE RATE</span><strong id="statRate">—</strong></div><div class="stat-card"><span>DURATION</span><strong id="statDuration">—</strong></div><div class="stat-card"><span>PEAK AMPLITUDE</span><strong id="statPeak">—</strong></div></div>
+          <div class="charts-grid"><div class="chart-card"><div class="chart-title"><span>TIME DOMAIN</span><small>Amplituda / vaqt</small></div><canvas id="timeChart" width="900" height="300"></canvas></div><div class="chart-card"><div class="chart-title"><span>FREQUENCY DOMAIN</span><small>Chastota spektri</small></div><canvas id="freqChart" width="900" height="300"></canvas></div></div>
+          <div class="analyzer-bottom"><span>Signal tahlili uchun avval Audio Processing bo‘limida fayl yuklang.</span><button class="ghost-btn" id="goAudio">Audio bo‘limiga o‘tish →</button></div>
+        </div>
+      </section>
+      <footer>© 2026 SignalLab Studio <span>HTML · CSS · JAVASCRIPT · RUSTAMJON ZIYOTALIYEV</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
